@@ -43,26 +43,11 @@
     - Handled data collection, labelling, training, model selection and evaluation in a Scrum team
   tags: [YOLO, ResNet, U-Net, data labelling, model evaluation, scrum]
 
-- id: brainhack-2025
-  order: 4
-  side: true
-  phase: SIDE QUEST
-  file: side_quest_01.pt
-  accent: '#F4F1E4'
-  title: BrainHack 2025 TIL-AI
-  org: DSTA
-  badge: semi-finalist
-  dates: '2025'
-  bullets:
-    - AI challenge covering computer vision, NLP and reinforcement learning, in a team of 4
-    - I handled the computer vision part (object detection with YOLO). Our CV score was among the highest across all teams.
-  tags: [object detection, YOLO]
-
 - id: senior
-  order: 5
+  order: 4
   phase: FINE-TUNE · EPOCH 3
   file: ckpt_epoch3.pt
-  accent: '#FFE600'
+  accent: '#F4F1E4'
   title: Senior Machine Learning Engineer
   org: The Digital and Intelligence Service (DIS), SAF Computer Vision Unit
   dates: Sep 2025 – Jul 2026
@@ -73,15 +58,32 @@
     - Taught new recruits Python, ML, CV and data labelling
   tags: [detector → classifier, semantic segmentation (U-Net), auto-labelling, teaching]
 
+- id: brainhack-2026
+  order: 5
+  side: true
+  phase: SIDE QUEST
+  file: side_quest_01.pt
+  accent: '#FFE600'
+  title: BrainHack 2026 TIL-AI
+  org: DSTA
+  badge: semi-finalist
+  dates: May 2026
+  bullets:
+    - AI challenge covering computer vision, NLP and reinforcement learning, in a team of 4
+    - I handled the computer vision part (object detection with YOLO). Our CV score was among the highest across all teams.
+  tags: [object detection, YOLO]
+
+# One entry for both runs; placed by the 2026 (lead mentor) run.
 - id: sparkle
   order: 6
   phase: INFERENCE
   file: deployed.onnx
   accent: '#FF8A2D'
-  title: SPARKLE · Lead mentor
-  dates: Jun 2026
+  title: "SPARKLE · Mentor → Lead mentor"
+  dates: Jun 2025 · Jun 2026
   bullets:
-    - Built and ran CV and reinforcement learning workshops for secondary, JC and polytechnic students
+    - '2025: mentor'
+    - '2026: lead mentor. Built and ran CV and reinforcement learning workshops for secondary, JC and polytechnic students'
   tags: [teaching, reinforcement learning]
 
 - id: ntu
