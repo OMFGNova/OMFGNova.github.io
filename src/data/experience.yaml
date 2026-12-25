@@ -77,10 +77,10 @@
 - id: sparkle
   order: 6
   phase: INFERENCE
-  file: deployed.onnx
+  file: deployed.pt
   accent: '#FF8A2D'
   title: "SPARKLE · Mentor → Lead mentor"
-  dates: Jun 2025 · Jun 2026
+  dates: 2025 · 2026
   bullets:
     - '2025: mentor'
     - '2026: lead mentor. Built and ran CV and reinforcement learning workshops for secondary, JC and polytechnic students'
