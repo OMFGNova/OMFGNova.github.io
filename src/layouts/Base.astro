@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '../styles/global.css';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} · ${site.role}`,
+  description = `${site.name}: computer vision projects and experience.`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <div class="topfade" aria-hidden="true"></div>
+    <a class="hud tl" href="/">{site.shortName}</a>
+    <nav class="hud tr" aria-label="Main">
+      <a href="/#experience">experience</a>
+      <a href="/#projects">projects</a>
+      <a href="/#contact">contact</a>
+    </nav>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .topfade {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 64px;
+    z-index: 49;
+    background: linear-gradient(var(--bg) 55%, transparent);
+    pointer-events: none;
+  }
+  .hud {
+    position: fixed;
+    z-index: 50;
+    top: 4px;
+    font: 12px var(--mono);
+  }
+  /* links are padded to a 44px touch target */
+  .hud a, a.hud {
+    display: inline-block;
+    padding: 14px 4px;
+    text-decoration: none;
+  }
+  .tl { left: calc(var(--pad) - 4px); color: var(--ink); font-weight: 700; }
+  .tr { right: calc(var(--pad) - 4px); display: flex; gap: 14px; color: var(--dim); }
+  .tr a:hover { color: var(--ink); }
+</style>

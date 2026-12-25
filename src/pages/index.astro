@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { site } from '../config/site';
+---
+
+<Base>
+  <Hero />
+  <main>
+    <section id="experience">
+      <div class="sh">
+        <span class="idx">01 / 03</span>
+        <h2 class="display" data-label="label: experience">Fine-tuning run</h2>
+      </div>
+      <p class="todo">TODO: experience timeline (phase 2)</p>
+    </section>
+
+    <section id="projects">
+      <div class="sh">
+        <span class="idx">02 / 03</span>
+        <h2 class="display" data-label="label: projects">Projects</h2>
+      </div>
+      <p class="todo">TODO: project cards (phase 3)</p>
+    </section>
+
+    <section id="contact">
+      <div class="sh">
+        <span class="idx">03 / 03</span>
+        <h2 class="display" data-label="label: contact">Say hi</h2>
+      </div>
+      <ul class="links">
+        <li>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="todo">TODO: email</span>}</li>
+        <li><a href={site.github}>github.com/OMFGNova ↗</a></li>
+        <li>{site.linkedin ? <a href={site.linkedin}>LinkedIn ↗</a> : <span class="todo">TODO: LinkedIn URL</span>}</li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .links { list-style: none; margin: 0; padding: 0; font: 14px var(--mono); color: var(--dim); }
+  .links a { display: inline-block; padding: 12px 0; color: var(--ink); }
+  .links .todo { display: inline-block; padding: 12px 0; }
+</style>

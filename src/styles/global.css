@@ -1,0 +1,78 @@
+:root {
+  --bg: #0B0C0E;
+  --ink: #EDEDED;
+  --dim: #A9AEB6;   /* body / secondary text, about 8:1 on bg */
+  --mute: #868C95;  /* small meta labels only */
+  --faint: #2A2D33; /* borders, never text */
+  --rule: #1C1E22;  /* hairlines */
+  --box: #22C55E;   /* detection green: boxes and labels only */
+  --heat: linear-gradient(90deg, #1E40FF, #00D4FF, #FFE600, #FF2D2D);
+  --pad: clamp(16px, 4vw, 56px);
+  --display: 'Archivo Variable', sans-serif;
+  --body: 'Space Grotesk', sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--box); outline-offset: 3px; }
+
+.mono { font-family: var(--mono); }
+
+.display {
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: .88;
+}
+
+.todo { font: 12px var(--mono); color: var(--dim); }
+
+/* a section title gets a detection box with a label tag */
+section { padding: clamp(72px, 12vw, 160px) var(--pad); position: relative; scroll-margin-top: 48px; }
+.sh { display: flex; align-items: flex-end; gap: 20px; margin-bottom: clamp(36px, 6vw, 72px); flex-wrap: wrap; }
+.sh .idx { font: 11px var(--mono); color: var(--dim); padding-bottom: 6px; }
+.sh h2 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 104px);
+  position: relative;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1.5px solid var(--box);
+}
+.sh h2::after {
+  content: attr(data-label);
+  position: absolute;
+  left: -1.5px;
+  top: -20px;
+  font: 700 10px var(--mono);
+  background: var(--box);
+  color: #04110A;
+  padding: 2px 6px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-stretch: 100%;
+}
+
+@media (max-width: 720px) {
+  .sh .idx { flex-basis: 100%; padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
