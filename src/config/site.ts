@@ -1,12 +1,12 @@
 // All contact info lives here, and only here.
-// A value of null shows up on the site as a visible TODO.
 export const site = {
   name: 'Quek Yuan Xiong',
   shortName: 'QYX',
   detectionLabel: 'eric',
   role: 'computer vision',
   tagline: 'Still training. Loss going down.',
-  email: null as string | null, // TODO: email
+  description: 'Quek Yuan Xiong: computer vision. Experience, projects and how to say hi.',
+  email: 'quekyuanxiongquek@gmail.com',
   github: 'https://github.com/OMFGNova',
-  linkedin: null as string | null, // TODO: LinkedIn URL
+  linkedin: 'https://www.linkedin.com/in/quekyuanxiong/',
 };

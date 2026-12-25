@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+
+<Base title={`0 detections · ${site.name}`} description="This page doesn't exist." noindex>
+  <main id="main" class="nf">
+    <div class="vf" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <div class="msg">
+      <p class="meta">// frame_404.png · input received</p>
+      <h1 class="display">0 objects<br />detected</h1>
+      <p class="conf">confidence: lost</p>
+      <a class="home" href="/">← back to the home page</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 96px var(--pad) 72px;
+    background: radial-gradient(circle, #ffffff10 1px, transparent 1.2px) 0 0 / 22px 22px;
+  }
+  /* an empty viewfinder: just the corner brackets */
+  .vf { position: absolute; inset: 72px var(--pad) 48px; pointer-events: none; }
+  .vf i { position: absolute; width: 34px; height: 34px; border: 0 solid var(--ink); }
+  .vf i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+  .vf i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+  .vf i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+  .vf i:nth-child(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+  .msg { position: relative; text-align: center; background: var(--bg); padding: 24px; }
+  .meta { margin: 0 0 16px; font: 11px var(--mono); color: var(--dim); }
+  h1 { margin: 0; font-size: clamp(40px, 9vw, 120px); }
+  .conf { margin: 16px 0 24px; font: 14px var(--mono); color: var(--dim); }
+  .home { display: inline-block; padding: 12px 0; font: 14px var(--mono); color: var(--ink); }
+</style>

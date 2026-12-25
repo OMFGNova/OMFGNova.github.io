@@ -11,12 +11,19 @@ import { site } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${site.name} · ${site.role}`,
-  description = `${site.name}: computer vision projects and experience.`,
+  description = site.description,
+  noindex = false,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link-preview image: public/og.png (1200×630), regenerated from a local template.
+const ogImage = new URL('/og.png', Astro.site);
+const ogAlt = `${site.name}, in large type, next to a heatmap figure in a green detection box labelled "${site.detectionLabel} 0.99".`;
 ---
 
 <!doctype html>
@@ -25,24 +32,60 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B0C0E" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="topfade" aria-hidden="true"></div>
-    <a class="hud tl" href="/">{site.shortName}</a>
+    <a class="hud tl" href="/">{site.shortName}<span class="sr-only"> · {site.name}, home</span></a>
     <nav class="hud tr" aria-label="Main">
       <a href="/#experience">experience</a>
       <a href="/#projects">projects</a>
       <a href="/#contact">contact</a>
     </nav>
     <slot />
+    <footer class="foot">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>{site.tagline}</span>
+    </footer>
   </body>
 </html>
 
 <style>
+  .skip {
+    position: fixed;
+    left: var(--pad);
+    top: 8px;
+    z-index: 100;
+    padding: 12px 16px;
+    font: 700 12px var(--mono);
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip:focus-visible { transform: none; }
+
   .topfade {
     position: fixed;
     inset: 0 0 auto 0;
@@ -66,4 +109,15 @@ const {
   .tl { left: calc(var(--pad) - 4px); color: var(--ink); font-weight: 700; }
   .tr { right: calc(var(--pad) - 4px); display: flex; gap: 14px; color: var(--dim); }
   .tr a:hover { color: var(--ink); }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 24px var(--pad) 32px;
+    border-top: 1px solid var(--rule);
+    font: 12px var(--mono);
+    color: var(--dim);
+  }
 </style>

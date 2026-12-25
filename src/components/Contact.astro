@@ -1,0 +1,59 @@
+---
+import { site } from '../config/site';
+---
+
+<section id="contact">
+  <div class="sh">
+    <span class="idx">03 / 03</span>
+    <h2 class="display" data-label="label: contact">Say hi</h2>
+  </div>
+
+  <a class="big" href={`mailto:${site.email}`}>
+    <span class="addr">{site.email}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <ul class="links">
+    <li><a href={site.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+    <li><a href={site.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+  </ul>
+</section>
+
+<style>
+  .big {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3em;
+    max-width: 100%;
+    padding: 8px 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(18px, 4.2vw, 64px);
+    line-height: 1.1;
+    color: var(--dim);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color .3s;
+  }
+  .big:hover, .big:focus-visible { color: var(--ink); }
+  /* the arrow is where the "model" looks: heatmap on hover/focus */
+  .arrow { background: var(--heat); -webkit-background-clip: text; background-clip: text; }
+  .big:hover .arrow, .big:focus-visible .arrow { color: transparent; }
+
+  .links {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font: 14px var(--mono);
+  }
+  .links a { display: inline-block; padding: 12px 0; color: var(--ink); }
+  .links a:hover { color: var(--dim); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .big { transition: none; }
+  }
+</style>

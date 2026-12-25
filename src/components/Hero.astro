@@ -2,6 +2,8 @@
 import { site } from '../config/site';
 
 const nameLines = site.name.split(' ');
+// The figure is a stand-in silhouette; it can later be swapped for a
+// background-removed photo without changing the layout.
 ---
 
 <header class="hero" id="hero">
@@ -14,7 +16,6 @@ const nameLines = site.name.split(' ');
     <p class="tagline">{site.tagline}</p>
   </div>
 
-  <!-- TODO: swap the silhouette for Eric's background-removed photo -->
   <div class="frame">
     <svg class="person" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
@@ -47,7 +48,6 @@ const nameLines = site.name.split(' ');
       <i></i><i></i><i></i><i></i>
       <b>{site.detectionLabel} 0.99</b>
     </div>
-    <p class="todo photo-todo">TODO: your photo</p>
   </div>
 </header>
 
@@ -94,8 +94,6 @@ const nameLines = site.name.split(' ');
     padding: 3px 7px;
     white-space: nowrap;
   }
-  /* sits inside the box, clear of the corner brackets */
-  .photo-todo { position: absolute; left: calc(24% + 30px); bottom: calc(2% + 4px); margin: 0; }
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; align-items: start; padding-top: 72px; }

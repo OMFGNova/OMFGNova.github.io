@@ -32,7 +32,7 @@ const statusLabel = {
               <Image src={data.media} alt={data.mediaAlt ?? ''} widths={[400, 800]} sizes="(max-width: 820px) 100vw, 33vw" />
             ) : (
               <div class="awaiting" aria-hidden="true">
-                <div class="box"><i></i><i></i><i></i><i></i><b>awaiting output</b></div>
+                <div class="box"><i></i><i></i><i></i><i></i><b>{data.status === 'shipped' ? 'image coming soon' : 'awaiting output'}</b></div>
               </div>
             )}
           </div>

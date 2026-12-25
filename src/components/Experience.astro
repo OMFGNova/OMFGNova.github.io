@@ -175,12 +175,14 @@ const total = String(checkpoints.length).padStart(2, '0');
 
     const update = () => {
       queued = false;
+      // read all positions first, then write, so layout isn't recalculated mid-loop
       const mid = innerHeight * 0.5;
       const r = run.getBoundingClientRect();
-      run.style.setProperty('--fill', `${Math.min(Math.max(mid - r.top, 0), r.height)}px`);
+      const tops = items.map((el) => el.getBoundingClientRect().top);
 
+      run.style.setProperty('--fill', `${Math.min(Math.max(mid - r.top, 0), r.height)}px`);
       let active = -1;
-      items.forEach((el, i) => { if (el.getBoundingClientRect().top < mid) active = i; });
+      tops.forEach((top, i) => { if (top < mid) active = i; });
       items.forEach((el, i) => el.toggleAttribute('data-active', i === active));
       run.style.setProperty('--acc', items[Math.max(active, 0)].dataset.acc ?? '#1E40FF');
     };
@@ -188,6 +190,6 @@ const total = String(checkpoints.length).padStart(2, '0');
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
-    update();
+    queue();
   }
 </script>
