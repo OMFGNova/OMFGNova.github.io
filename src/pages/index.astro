@@ -1,19 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
 import { site } from '../config/site';
 ---
 
 <Base>
   <Hero />
   <main>
-    <section id="experience">
-      <div class="sh">
-        <span class="idx">01 / 03</span>
-        <h2 class="display" data-label="label: experience">Fine-tuning run</h2>
-      </div>
-      <p class="todo">TODO: experience timeline (phase 2)</p>
-    </section>
+    <Experience />
 
     <section id="projects">
       <div class="sh">

@@ -1,0 +1,193 @@
+---
+import { getCollection } from 'astro:content';
+import { Content as About } from '../data/about.md';
+
+const checkpoints = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const total = String(checkpoints.length).padStart(2, '0');
+---
+
+<section id="experience">
+  <div class="sh">
+    <span class="idx">01 / 03</span>
+    <h2 class="display" data-label="label: experience">Fine-tuning run</h2>
+  </div>
+
+  <div class="xp">
+    <aside class="about">
+      <p class="file-label">// about.md</p>
+      <div class="about-body"><About /></div>
+    </aside>
+
+    <div class="run" style="--fill: 100%">
+      <div class="rail" aria-hidden="true"></div>
+      <ol class="ckpts">
+      {checkpoints.map(({ data }, i) => (
+        <li class:list={['ckpt', { side: data.side }]} data-acc={data.accent}>
+          <p class="ck-h">
+            <span class="tag"><i class="mark" aria-hidden="true"></i>[{String(i + 1).padStart(2, '0')}/{total}] {data.phase}</span>
+            <span class="file">{data.file}</span>
+          </p>
+          <h3>{data.title}</h3>
+          {data.org && <p class="org">{data.org}</p>}
+          <p class="when">
+            {data.dates}
+            {data.badge && <b class="badge">{data.badge}</b>}
+          </p>
+          {data.bullets.length > 0 && (
+            <ul class="bullets">
+              {data.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+          {data.tags.length > 0 && (
+            <p class="w">
+              <span>weights updated:</span>
+              {data.tags.map((t) => <i>+ {t}</i>)}
+            </p>
+          )}
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --acc {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #1E40FF;
+  }
+
+  .xp {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .about { position: sticky; top: 88px; }
+  .file-label { margin: 0 0 14px; font: 12px var(--mono); color: var(--dim); }
+  .about-body { color: var(--dim); max-width: 52ch; }
+  .about-body :global(p) { margin: 0 0 1em; }
+  .about-body :global(p:first-child) { color: var(--ink); font-size: 1.125rem; }
+
+  /* one continuous rail; fills with scroll, gradient from blue to the active accent */
+  .run {
+    --acc: #1E40FF;
+    position: relative;
+    border-left: 1px solid var(--faint);
+    transition: --acc .6s ease;
+  }
+  .ckpts { list-style: none; margin: 0; padding: 0; }
+  .rail {
+    position: absolute;
+    left: -1.5px;
+    top: 0;
+    width: 2px;
+    height: var(--fill);
+    z-index: 1;
+    background: linear-gradient(180deg, #1E40FF, var(--acc));
+    box-shadow: 0 0 10px var(--acc);
+  }
+  .rail::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    background: var(--acc);
+    box-shadow: 0 0 12px var(--acc);
+  }
+
+  .ckpt { padding: 28px 0 28px clamp(18px, 3vw, 28px); }
+  .ckpt:first-of-type { padding-top: 4px; }
+
+  .ck-h {
+    display: flex;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+    margin: 0;
+    font: 11px var(--mono);
+    color: var(--dim);
+    letter-spacing: .04em;
+  }
+  .ck-h .tag { color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .ck-h .file { margin-left: auto; }
+  /* accent marker, not accent text: dark blue on near-black fails contrast */
+  .mark { width: 8px; height: 8px; border: 1px solid var(--dim); transition: background-color .3s, border-color .3s; }
+  .ckpt[data-active] .mark { background: var(--acc); border-color: var(--acc); }
+
+  h3 {
+    margin: 10px 0 4px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-stretch: 105%;
+    font-size: clamp(22px, 2.6vw, 34px);
+    line-height: 1.05;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .org { margin: 0 0 2px; color: var(--dim); }
+  .when { margin: 0 0 12px; font: 12px var(--mono); color: var(--ink); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .badge { font-weight: 700; border: 1px solid var(--ink); padding: 1px 7px; }
+
+  .bullets { margin: 0; padding-left: 1.1em; color: var(--dim); max-width: 60ch; list-style: square; }
+  .bullets li::marker { color: var(--mute); }
+  .bullets li + li { margin-top: 4px; }
+
+  .w { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; font: 11px var(--mono); align-items: center; }
+  .w span { color: var(--dim); }
+  .w i { font-style: normal; border: 1px solid var(--faint); color: var(--ink); padding: 3px 8px; transition: border-color .3s; }
+  .ckpt[data-active] .w i { border-color: var(--acc); }
+
+  /* side quest: an out-of-distribution test, framed with corner brackets */
+  .side {
+    position: relative;
+    margin: 8px 0;
+    padding: 30px clamp(14px, 2vw, 22px) 30px calc(clamp(18px, 3vw, 28px) + 6px);
+  }
+  .side::before {
+    content: '';
+    position: absolute;
+    inset: 12px 0 12px 8px;
+    border: 1px dashed var(--faint);
+    pointer-events: none;
+  }
+
+  @media (max-width: 820px) {
+    .xp { grid-template-columns: 1fr; }
+    .about { position: static; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .run, .mark, .w i { transition: none; }
+  }
+</style>
+
+<script>
+  // Scroll-linked rail: fill to the viewport middle, and the checkpoint the
+  // rail has reached becomes active (its accent drives the rail and tags).
+  const run = document.querySelector<HTMLElement>('#experience .run');
+  if (run) {
+    const items = [...run.querySelectorAll<HTMLElement>('.ckpt')];
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      const mid = innerHeight * 0.5;
+      const r = run.getBoundingClientRect();
+      run.style.setProperty('--fill', `${Math.min(Math.max(mid - r.top, 0), r.height)}px`);
+
+      let active = -1;
+      items.forEach((el, i) => { if (el.getBoundingClientRect().top < mid) active = i; });
+      items.forEach((el, i) => el.toggleAttribute('data-active', i === active));
+      run.style.setProperty('--acc', items[Math.max(active, 0)].dataset.acc ?? '#1E40FF');
+    };
+
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  }
+</script>
